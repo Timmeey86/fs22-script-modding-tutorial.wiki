@@ -80,7 +80,7 @@ You can copy the parameters from here:
 1. Press F5 to start debugging
 1. You may or may not have to confirm a security warning from steam asking if you really want to start the game with optional parameters. Obviously, you need to allow that. The `autoConnectDebugger` option is automatically added by GIANTS Studio.
 ![SteamWarning](c1_res/SteamWarning.png)
-1. Once ingame, create a new savegame in slot 20, make sure you select the "FS22 Tutorial Chapter 1" mod and start the game
+1. Once ingame, create a new savegame on Elmcreek in slot 20, make sure you select *only* the "FS22 Tutorial Chapter 1" mod and start the game
 1. The game should almost instantly pause and the debugger should show that you hit the breakpoint:
 ![Breakpoint hit](c1_res/BreakpointHit.png)
 1. Press F10 once to execute the marked line of code. The debugger will still look the same, but if you open your log file at `Documents\my games\FarmingSimulator2022\log.txt` you should see the Hello World message there:

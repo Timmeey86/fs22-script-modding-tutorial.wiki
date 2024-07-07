@@ -67,6 +67,11 @@ If you're too curious, feel free to take a closer look at all the files, but it'
 1. In the "Project Settings" window which will open, make sure "Mod Name" contains the name of the mod folder you want to debug **exactly**. If you ever run into a situation where your debugger doesn't stop at breakpoints, this field is usually the cause.
 1. In the "Launch Profiles", add `-skipStartVideos` to the "default" profile and create a second profile with the same parameter and `-autoStartSavegameId 20`. Both profiles will skip the intro video in order to load into the game faster, and the second profile will automatically load savegame slot 20 later. We assume 20 is empty and can be used for debugging:
 ![Launch Profiles](c1_res/LaunchProfiles.png)
+You can copy the parameters from here:
+```txt
+-skipStartVideos
+-skipStartVideos -autoStartSavegameId 20
+```
 1. Make sure "Auto create mod folder" is turned off:
 ![Auto create mod folder turned off](c1_res/AutoCreateModFolderOff.png)
 1. Save the project settings

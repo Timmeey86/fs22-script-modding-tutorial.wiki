@@ -21,4 +21,4 @@ The tutorial will cover everything between setting up your environment to upload
 
 Still reading? Well, let's get started:
 
-1. [Setting up](Setting_up.md)
+1. [Setting up](Chapter_1_Setting_up.md)

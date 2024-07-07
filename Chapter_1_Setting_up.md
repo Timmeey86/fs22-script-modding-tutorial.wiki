@@ -82,4 +82,4 @@ If you're too curious, feel free to take a closer look at all the files, but it'
 ![Hellow World message in log file](c1_res/HelloWorld.png)
 
 Congratulations, you now know how to debug script mods!
-Press F5 to let the game load, then quite once it's done (Or Alt+F4 if you're less patient)
+Press F5 to let the game load, then quit once it's done (Or Alt+F4 if you're less patient).

@@ -79,7 +79,7 @@ If you're too curious, feel free to take a closer look at all the files, but it'
 1. The game should almost instantly pause and the debugger should show that you hit the breakpoint:
 ![Breakpoint hit](c1_res/BreakpointHit.png)
 1. Press F10 once to execute the marked line of code. The debugger will still look the same, but if you open your log file at `Documents\my games\FarmingSimulator2022\log.txt` you should see the Hello World message there:
-![Hellow World message in log file](c1_res/HelloWorld.png)
+![Hello World message in log file](c1_res/HelloWorld.png)
+1. If everything worked, press F5 to let the game continue, *then save once ingame* so the savegame automatically activates our mod the next time (during chapter 2).
 
-Congratulations, you now know how to debug script mods!
-Press F5 to let the game load, then quit once it's done (Or Alt+F4 if you're less patient).
+Congratulations, you now know how to debug script mods.

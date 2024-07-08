@@ -34,6 +34,12 @@ If you haven't done so, now would be a good time to enable the developer console
     </development>
 ```
 
+# Window mode in FS
+
+When developing for FS22, you *really* don't want the game to be in Fullscreen mode, especially if you only have a single screen. Otherwise it's possible for the game to freeze without allowing you to Alt+Tab to Giants Studio.
+
+If you didn't do so already, start the game, open the options and change "Windowed Mode" to "Windowed", then quit the game again.
+
 # Tutorial resources
 
 In order to speed up the tutorial, some [mod templates](https://github.com/Timmeey86/fs22-script-modding-tutorial) have been created. Clone that repository locally somewhere.
@@ -88,3 +94,5 @@ You can copy the parameters from here:
 1. Exit the game for now.
 
 Congratulations, you now know how to debug script mods.
+
+Continue with the next chapter [here](Chapter%202%20-%20Finding%20and%20displaying%20data).

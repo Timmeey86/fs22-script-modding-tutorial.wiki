@@ -173,10 +173,10 @@ Player.update = Utils.appendedFunction(Player.update, function(...)
 end)
 ```
 
-## A not about VS Code warnings
+## A note about VS Code warnings
 
 Before we analyze the code, you might notice that VS Code (or probably rather the lua language server plugin) underlines things like `Player` and `g_currentMission`. This is because VS Code does not know about globals and classes defined in GIANTS Source Code. You might consider jumping into GIANTS Studio instead, but at the time of writing this tutorial, it won't have that, either.
-What you can do in VS Code is navigate to the unknown symbols of which you are sure they exist, press [Ctrl]+[.] and select "Mark '...' as defined global". This will add them to your .vscode/settings.json file. If you keep doing this, you'll more likely find typos and the like before launching FS, *unless* you added a symbol with a typo, of course.
+What you can do in VS Code is navigate to the unknown symbols of which you are sure they exist, press [Ctrl]+[.] and select "Mark '...' as defined global". This will add the symbols to your .vscode/settings.json file. If you keep doing this, you'll more likely find typos and the like before launching FS, *unless* you had a typo in your symbol while marking it as defined global, of course.
 
 ## Our sample code explained
 
@@ -234,4 +234,123 @@ If you went for option 2, you can from this point on simply execute .\debug_loca
 Once ingame, open the console using the key above your tab key (usually `~` or `^`), then jump into various vehicles. You'll notice you get two calls of the function when entering a vehicle, but you won't get any when tabbing through them, so `Player.update` is maybe not the best function to use for productive code. It does its job for debugging this, though.
 
 You might also realize there's not just `tractor` and `car`, and trucks are considered `tractor`s sometimes:
+
 ![Console output listing various print statements](c2_res/ConsoleOutput.png)
+
+Anyway, you just learnt how to gather information without using the debugger. Close the game again and continue with the next section when ready.
+
+# Rendering information on the screen
+
+## The new strategy
+
+Another useful way for displaying debug information is by rendering it into the 3d world. Let's render the name of every vehicle above the vehicle so we can display it for every nearby vehicle without having to enter them.
+
+Let's try to write a little less spaghetti code this time as well. We want to see the name above the vehicles all the time, not just when the game considers an update necessary. Therefore, `Vehicle.update` is not a good fit. By looking at the GDN documentation of the `Vehicle` class, we can find a `drawUIInfo` function which probably gets called on every frame (that's what draw functions are for in almost every UI application).
+Since `drawUIInfo` gets called quite often, we probably don't want to call `Vehicle.getFullName` inside that method, though, since it would always return the same result for the same `Vehicle` instance.
+
+Luckily, we're programming in lua, so we can just add a property to an object in one method and access it from the other.
+
+## Overwriting functions rather than appending to them
+
+Let's start by storing the vehicle name in each vehicle instance on load. We therefore need to override the [Vehicle.load](https://gdn.giants-software.com/documentation_scripting_fs22.php?version=script&category=61&class=644#load9615) method.
+
+Easy enough, just append to the function like in the previous case, and store the name? Well, here's a common pitfall for you: If you inspect the implementation of `Vehicle.load`, you can see that it returns a value. Appending and prepending to a function unfortunately only works for functions which don't return anything.
+
+This means we need to overwrite the method, which is a bit more complicated. 
+
+*Disclaimer: There's also the options to write event handlers or write specializations which are more or less like subclasses. This tutorial explains the overwrite approach though, since that's the one most modders get wrong.*
+
+Let's look at the parameters of the function in the LUADOC:
+
+```lua
+function Vehicle:load(vehicleData, asyncCallbackFunction, asyncCallbackObject, asyncCallbackArguments)
+```
+
+If you take a look at the implementation, you can see that many lines operate on an object called `self`. However, `self` isn't in the list of arguments!? Well, once again, the `:` in there is key. The function definition above is basically the short form for:
+
+```lua
+function Vehicle.load(self, vehicleData, asyncCallbackFunction, asyncCallbackObject, asyncCallbackArguments)
+```
+
+The `Utils` class provided by GIANTS alos allows overwriting methods, and it will always supply the original function which is being overwritten into the second argument. By convention, this is usually called "superFunc".
+
+Let's define a function which has the right kind of syntax to override the vehicle load method by adding the following code to the FS22_Tutorial_C2.lua file:
+
+```lua
+local function insteadOfVehicleLoad(vehicle, superFunc, vehicleData, asyncCallbackFunction, asyncCallbackObject, asyncCallbackArguments)
+    -- Always, always, always call superFunc when overwriting a method. Other modders will thank you.
+    -- Also, in this case, it would completely break the game when not doing so.
+    local returnValue = superFunc(vehicle, vehicleData, asyncCallbackFunction, asyncCallbackObject, asyncCallbackArguments)
+    -- Now store the vehicle name
+    vehicle.fullName = vehicle:getFullName()
+    -- Return the original result
+    return returnValue
+end
+```
+Nothing fancy, just a function which calls its superfunction and additionally stores the full name in a property. There are some things to consider, though:
+
+Note how I didn't call the first parameter `self`? You could, but if this were a function of say a class called `VehicleNameDisplay`, you would mislead people and your future self into believing `self` is an instance of `VehicleNameDisplay`, while it is in fact an instance of `Vehicle` instead.
+
+Also note how `superFunc` got injected at position 2, compared to the original function's parameters. When calling `superFunc`, try to remember you'll have to pass the object the function was called on as a first parameter.
+
+In order for this method to actually overwrite anything, we need to register an overwritten function like so:
+
+```lua
+Vehicle.load = Utils.overwrittenFunction(Vehicle.load, insteadOfVehicleLoad)
+```
+
+A bit more complicated than appending, right? Luckily, `drawUIInfo` has no return value. Additionally, we can actually reuse the GIANTS code which is used to display the distance to the vehicle, by slightly modifying it. Wrapped in a function, it looks like this:
+
+```lua
+local function afterDrawUIInfo(vehicle)
+    --- Retrieve the coordinates of the origin of the vehicle
+    local x, y, z = getWorldTranslation(vehicle.rootNode)
+    --- Render the vehicle name 4 meters above (y+4) the vehicle
+    Utils.renderTextAtWorldPosition(x, y+4, z, string.format("%s", vehicle.fullName or "not initialized"), getCorrectTextSize(0.02), 0)
+end
+Vehicle.drawUIInfo = Utils.appendedFunction(Vehicle.drawUIInfo, afterDrawUIInfo)
+```
+
+Don't mind what's going on here in detail, just know that the first line gets you the correct coordinates, and the second one renders the text in the fourth argument exactly 4 meters above whereever the vehicle defined its origin.
+
+Your whole file should now look somewhat like this:
+```lua
+Player.update = Utils.appendedFunction(Player.update, function(...)
+    if g_currentMission ~= nil then
+        local vehicle = g_currentMission.controlledVehicle
+        if vehicle ~= nil then
+            print(("Player is sitting in %s. This is a %s"):format(vehicle:getFullName(), vehicle.typeName))
+        end
+    end
+end)
+
+local function insteadOfVehicleLoad(vehicle, superFunc, vehicleData, asyncCallbackFunction, asyncCallbackObject, asyncCallbackArguments)
+    -- Always, always, always call superFunc when overwriting a method. Other modders will thank you.
+    -- Also, in this case, it would completely break the game when not doing so.
+    local returnValue = superFunc(vehicle, vehicleData, asyncCallbackFunction, asyncCallbackObject, asyncCallbackArguments)
+    -- Now store the vehicle name
+    vehicle.fullName = vehicle:getFullName()
+    -- Return the original result
+    return returnValue
+end
+Vehicle.load = Utils.overwrittenFunction(Vehicle.load, insteadOfVehicleLoad)
+
+local function afterDrawUIInfo(vehicle)
+    --- Retrieve the coordinates of the center of the vehicle
+    local x, y, z = getWorldTranslation(vehicle.rootNode)
+    --- Render the vehicle name 4 meters above (y+4) the vehicle
+    Utils.renderTextAtWorldPosition(x, y+4, z, string.format("%s", vehicle.fullName or "not initialized"), getCorrectTextSize(0.02), 0)
+end
+Vehicle.drawUIInfo = Utils.appendedFunction(Vehicle.drawUIInfo, afterDrawUIInfo)
+```
+
+Let's test this code by executing `.\debug_local.bat` in the terminal again.
+After loading in, you should see something similar to this:
+
+![Names displayed above vehicles](c2_res/NamesAboveVehicles.png)
+
+# Conclusion
+
+Congratulations, you are now able to find properties and functions, append to or overwrite functions and get information from the debugger, the log file or directly ingame.
+
+There are of course more ways of finding and displaying data, but these are the most important ones.

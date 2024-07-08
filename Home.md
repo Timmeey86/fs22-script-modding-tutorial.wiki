@@ -22,3 +22,4 @@ The tutorial will cover everything between setting up your environment to upload
 Still reading? Well, let's get started:
 
 1. [Setting up](Chapter%201%20-%20Setting%20up)
+2. [Finding and displaying data](Chapter%202%20-%20Finding%20and%20displaying%20data)

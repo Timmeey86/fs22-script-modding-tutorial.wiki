@@ -1,11 +1,10 @@
-# Chapter 1: Setting up
-## The accounts
+# The accounts
 
 You'll need two accounts for creating script mods. Don't worry, they're free:
 - [Giants Developer Network](https://gdn.giants-software.com/index.php): This is required for downloading the debugging environment amongst others
 - [Farming Simulator Mod Hub](https://www.farming-simulator.com/modHubBEMain.php): This is required for publishing script mods to mod hub and contains a few resoureces like the template for mod icons and general guidelines for submitting to modhub
 
-## The IDE - Or more precisely, the two IDEs.
+# The IDE - Or more precisely, the two IDEs.
 
 While GIANTS Studio (formerly known as GIANTS Remote Debugger) is the only way to do live debugging and can be used as a standalone IDE, it lacks many convenience features. This tutorial therefore uses Visual Studio Code ("VSCode") as the main IDE and uses Giants Studio for debugging purposes only. Even if you prefer a different IDE, try using VSCode at least until you finished this tutorial so there's less things to worry about until then.
 
@@ -16,7 +15,7 @@ While GIANTS Studio (formerly known as GIANTS Remote Debugger) is the only way t
 ![Extensions Menu](c1_res/ExtensionsPage.png)
 ![Lua Language Server Plugin](c1_res/LuaLangaugeServerPlugin.png)
 
-## Icon creation tools
+# Icon creation tools
 
 GIANTS offer an icon generator for creating mod and shop icons based on equipment you have created. For script mods, there is nothing which could be fed into that generator, though, so the easiest way to get any icon is using [Gimp](https://www.gimp.org/downloads).
 
@@ -24,7 +23,7 @@ Additionally, you'll need the "ModHub Icon Template" for the Farming Simulator v
 
 Install Gimp and download and save the icon template anywhere on your PC.
 
-## Developer mode in FS
+# Developer mode in FS
 
 If you haven't done so, now would be a good time to enable the developer console in Farming Simulator. Make sure the game is not running, then go to Documents\my games\FarmingSimulator2022\game.xml and enable the development controls there. You might also want to make the console automatically pop up on errors:
 
@@ -35,11 +34,11 @@ If you haven't done so, now would be a good time to enable the developer console
     </development>
 ```
 
-## Tutorial resources
+# Tutorial resources
 
 In order to speed up the tutorial, some [mod templates](https://github.com/Timmeey86/fs22-script-modding-tutorial) have been created. Clone that repository locally somewhere.
 
-## Preparing your first mod folder
+# Preparing your first mod folder
 
 Before starting to code, we'll first make sure everything is set up correctly by using a pre-made mod. This will also teach you the general deployment and debugging process.
 
@@ -57,7 +56,7 @@ The template consists of the following files:
 
 If you're too curious, feel free to take a closer look at all the files, but it's absolutely not necessary at this point.
 
-## Debugging your first script mod
+# Debugging your first script mod
 
 1. With the mod folder opened in VSCode, open up a Terminal: ![Terminal->New Terminal](c1_res/NewTerminal.png)
 1. In the terminal, type "copy" and hit [Tab]. It should autocomplete to `.\copytofs.bat`
@@ -86,5 +85,6 @@ You can copy the parameters from here:
 1. Press F10 once to execute the marked line of code. The debugger will still look the same, but if you open your log file at `Documents\my games\FarmingSimulator2022\log.txt` you should see the Hello World message there:
 ![Hello World message in log file](c1_res/HelloWorld.png)
 1. If everything worked, press F5 to let the game continue, *then save once ingame* so the savegame automatically activates our mod the next time (during chapter 2).
+1. Exit the game for now.
 
 Congratulations, you now know how to debug script mods.

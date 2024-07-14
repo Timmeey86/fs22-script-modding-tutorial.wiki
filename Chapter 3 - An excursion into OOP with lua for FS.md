@@ -5,9 +5,9 @@ This chapter assumes you:
 
 Without this knowledge, you probably won't understand half of this chapter.
 
-# Classes in lua (when coding for Farming Simulator)
+This chapter won't show you how to do cool stuff in Farming Simulator. Unfortunately, you won't understand the other chapters without understanding at least the basics of classes in lua for Farming Simulator, though.
 
-In order to understand the things to come we'll have to do a short excursion into `Class`es.
+# Classes in lua (when coding for Farming Simulator)
 
 Lua doesn't *really* support object-oriented programming. Most things in lua are just primitive datatypes, tables, functions and the like.
 
@@ -170,3 +170,5 @@ Well, not quite. The subclass implementation calls `self:superClass()` which doe
 # Conclusion
 
 Don't worry if you don't understand what's going on here. The key takeaway is: You can't go fully OOP with lua, but most things will still work as expected, so distributing your code over different classes can still be a good idea in regards of maintainability.
+
+If you understood everything and are *really* curious about what else could be done with metatables now, feel free to take an in-depth look at https://www.lua.org/pil/13.html and the follow-up pages of that link (press the arrow which points to the right). This part is absolutely not needed for 98% of mods, though.

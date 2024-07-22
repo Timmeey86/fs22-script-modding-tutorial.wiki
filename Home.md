@@ -24,3 +24,4 @@ Still reading? Well, let's get started:
 1. [Setting up](Chapter%201%20-%20Setting%20up)
 2. [Finding and displaying data](Chapter%202%20-%20Finding%20and%20displaying%20data)
 3. [An excursion into OOP with lua for FS](Chapter%203%20-%20An%20excursion%20into%20OOP%20with%20lua%20for%20FS)
+4. [Hooking into things](Chapter%204%20-%20Hooking%20into%20things)

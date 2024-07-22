@@ -338,8 +338,6 @@ Next, we need to add this specialization to every vehicle with an attacher joint
 
 If you want a working example, you can use the `FS22_Tutorial_C4` folder in the repository which you cloned during chapter 1. Execute the copytofs.bat file in there, load the game, jump into vehicles and experiment with attaching or detaching implements.
 
-You should get something like this (check bottom-right corner)
+You should get something like this (check bottom-right corner):
 
 ![Screenshot showing the implement counter in the bottom-right corner](c4_res/ImplementCounter.png)
-
-# Notable methods to hook into

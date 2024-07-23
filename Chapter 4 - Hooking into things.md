@@ -99,8 +99,8 @@ end
 local myMod = MyMod.new()
 
 -- Add the instance as event listener on load, and remove it when the player exits to the main menu
-FSBaseMission.load = Utils.prependedFunction(Mission00.load, function() addModEventListener(myMod) end)
-FSBaseMission.delete = Utils.appendedFucntion(FSBaseMission.delete, function() removeModEventListener(myMod) end)
+FSBaseMission.load = Utils.prependedFunction(FSBaseMission.load, function() addModEventListener(myMod) end)
+FSBaseMission.delete = Utils.appendedFunction(FSBaseMission.delete, function() removeModEventListener(myMod) end)
 ```
 
 The reason for handling both `add` and `remove` is that your mod would otherwise keep doing things after the player returned to the main menu and loaded a different save without your mod active, or when loading a save game twice, there could be two instances of your mod running.

@@ -272,7 +272,7 @@ If you take a look at the implementation, you can see that many lines operate on
 function Vehicle.load(self, vehicleData, asyncCallbackFunction, asyncCallbackObject, asyncCallbackArguments)
 ```
 
-The `Utils` class provided by GIANTS alos allows overwriting methods, and it will always supply the original function which is being overwritten into the second argument. By convention, this is usually called "superFunc".
+The `Utils` class provided by GIANTS also allows overwriting methods, and it will always supply the original function which is being overwritten into the second argument. By convention, this is usually called "superFunc".
 
 Let's define a function which has the right kind of syntax to override the vehicle load method by adding the following code to the FS22_Tutorial_C2.lua file:
 
